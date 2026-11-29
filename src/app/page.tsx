@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { Profile } from "@/components/profile";
-import { PaisaRealityFeature } from "@/components/paisareality-feature";
+import { MeetingPreview } from "@/components/meeting-preview";
 import BlurFade from "@/components/magicui/blur-fade";
 import { JsonLd } from "@/components/json-ld";
 import { AutomationEstimator } from "@/components/section/automation-estimator";
@@ -46,7 +46,7 @@ export default function Page() {
       <JsonLd data={jsonLd} />
       <Profile />
       <div className="home-content flex min-w-0 flex-col gap-8 sm:gap-10">
-        <PaisaRealityFeature />
+        <MeetingPreview />
         <section id="projects" aria-labelledby="projects-heading" className="scroll-mt-8">
           <ProjectsSection />
         </section>

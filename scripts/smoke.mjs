@@ -12,6 +12,8 @@ const DELAY_MS = 15_000;
 
 const ASSET = /\b(?:href|src)="(\/[^"/][^"]*\.(?:css|js|png|jpg|jpeg|avif|webp|svg|ico|woff2?|ttf))"/g;
 const PAGES = [
+  "/tools/meeting-window/",
+  "/tools/meeting-window/og.png",
   "/projects/",
   "/projects/techcyme/",
   "/projects/arbor/",

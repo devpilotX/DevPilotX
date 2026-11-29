@@ -24,6 +24,86 @@
   gap: 1.75rem;
 }
 
+.mw-dial {
+  display: inline-block;
+  position: relative;
+  flex: none;
+  width: clamp(1.45rem, 3vw, 2.15rem);
+  aspect-ratio: 1;
+  border: 1px solid var(--foreground);
+  border-radius: 50%;
+  background: var(--card);
+}
+.mw-dial::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from -1deg, currentColor 0 2deg, transparent 2deg 30deg);
+  mask: radial-gradient(circle closest-side, transparent 80%, black 82%);
+}
+.mw-dial::after {
+  content: "";
+  position: absolute;
+  inset: calc(50% - 1.5px);
+  background: currentColor;
+  border-radius: 50%;
+}
+.mw-dial i {
+  position: absolute;
+  bottom: 50%;
+  left: calc(50% - 1px);
+  width: 2px;
+  height: 23%;
+  background: currentColor;
+  border-radius: 2px;
+  transform-origin: bottom center;
+}
+.mw-dial i + i { height: 36%; width: 1px; left: calc(50% - .5px); }
+.site-container:has(.mw-page) { max-width: 63rem; }
+.mw-planner {
+  --mw-mid: color-mix(in srgb, var(--foreground) 48%, var(--card));
+  --mw-track: color-mix(in srgb, var(--foreground) 9%, var(--card));
+}
+.mw-panel { @apply min-w-0 rounded-xl border bg-card p-4 sm:p-5; }
+.mw-member {
+  display: grid;
+  align-items: center;
+  gap: .3rem;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 4.6rem) auto minmax(0, 4.6rem) 1.75rem;
+}
+.mw-member select { padding-inline: .25rem; }
+.mw-ring {
+  flex: none;
+  width: 3.75rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  mask: radial-gradient(circle closest-side, transparent 62%, black 64%);
+}
+.mw-track-row { display: grid; align-items: center; grid-template-columns: 5rem minmax(0, 1fr); gap: .5rem; }
+.mw-track {
+  height: 1.15rem;
+  border-radius: 3px;
+  position: relative;
+  overflow: hidden;
+}
+.mw-track::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(to right, transparent 0 calc(100% / 24 - 1px), var(--card) calc(100% / 24 - 1px) calc(100% / 24));
+  opacity: .65;
+}
+.mw-track i { position: absolute; top: 0; bottom: 0; z-index: 1; border: 1px solid #a45f34; background: rgb(193 122 73 / 24%); }
+@media (max-width: 380px) {
+  .mw-member { gap: .15rem; grid-template-columns: minmax(0,1fr) 3.45rem auto 3.45rem 1.5rem; }
+  .mw-member select { padding-inline: .12rem; font-size: .75rem; }
+}
+@media (min-width: 56rem) {
+  .mw-planner { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .mw-panel:last-child { grid-column: 1 / -1; }
+}
+
 .profile-panel {
   min-width: 0;
   align-self: start;

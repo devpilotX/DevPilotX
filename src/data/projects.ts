@@ -170,7 +170,7 @@ const paisaCover: Screenshot = {
   caption: "The home page: pick a city and see today's gold, silver or fuel price.",
 };
 
-export const paisaToolScreenshots = {
+const paisaToolScreenshots = {
   sip: {
     src: paisaSip,
     small: paisaSipSm,

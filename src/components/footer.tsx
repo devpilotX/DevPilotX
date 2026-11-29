@@ -1,12 +1,14 @@
 import Link from "next/link";
 import { EmailOff } from "@/components/email-off";
 import { DATA, socialLinks } from "@/data/resume";
+import { plannerPath } from "@/lib/meeting-window";
 
 const linkClass =
   "inline-flex min-h-7 items-center rounded-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 
 const siteLinks = [
   { href: "/", label: "Home" },
+  { href: plannerPath, label: "Meeting planner" },
   { href: "/projects/", label: "Projects" },
   { href: "/build-log/", label: "Build log" },
   { href: "/blog/", label: "Blog" },
