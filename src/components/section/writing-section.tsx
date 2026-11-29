@@ -4,7 +4,7 @@ import { getSlug, getSortedPosts } from "@/lib/blog";
 import { formatDate } from "@/lib/utils";
 
 export default function WritingSection({ limit = 3 }: { limit?: number }) {
-  const posts = getSortedPosts().slice(0, limit);
+  const posts = getSortedPosts().filter(post => !post.newsletter).slice(0, limit);
 
   return (
     <div className="flex min-h-0 flex-col gap-y-4">

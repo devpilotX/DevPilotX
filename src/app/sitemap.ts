@@ -1,8 +1,11 @@
 import type { MetadataRoute } from "next";
 import { DATA } from "@/data/resume";
+import { buildLog, buildLogPath } from "@/data/build-log";
 import { featuredProjects, projectsUpdatedAt } from "@/data/projects";
 import { getBlogUpdatedAt, getSlug, getSortedPosts } from "@/lib/blog";
+import { getIssues } from "@/lib/newsletter";
 import { absoluteUrl } from "@/lib/seo";
+import { plannerPath } from "@/lib/meeting-window";
 
 export const dynamic = "force-static";
 
@@ -28,7 +31,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       images: featuredProjects.map((project) => absoluteUrl(project.cover.src.src)),
     },
     ...projects,
+    { url: absoluteUrl(plannerPath), lastModified: "2026-11-29" },
+    { url: absoluteUrl(buildLogPath), lastModified: buildLog.updatedAt },
     { url: absoluteUrl("/blog/"), lastModified: getBlogUpdatedAt() ?? DATA.updatedAt },
+    { url: absoluteUrl("/newsletter/"), lastModified: getIssues().map(post => post.updatedAt ?? post.publishedAt).sort().at(-1) ?? DATA.updatedAt },
     ...posts,
   ];
 }

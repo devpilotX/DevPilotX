@@ -1,0 +1,20 @@
+---
+title: "Where a website enquiry goes after submit"
+publishedAt: "2026-11-29"
+summary: "Inside Techcyme’s contact workflow, from saving an enquiry once to giving the studio a place to reply, assign work and follow up."
+newsletter: true
+---
+
+A contact form has two users. One is the prospective client who has just sent a message. The other is the person at the studio who needs to answer it. For Techcyme, I built both sides of that exchange.
+
+## Give each enquiry one home
+
+Submitting the public form creates a record in the studio’s private CRM. The form validates the fields and guards against duplicate submissions. If someone clicks twice, the team still has one enquiry to follow up. From there, staff can work with the lead, the client and the project in the same application.
+
+Five team mailboxes are available inside the CRM. That matters more than another dashboard counter. The person handling the lead can read and reply to the conversation where the work already lives.
+
+## What sharing one app costs
+
+The public site and the CRM share a Next.js application and a release. That makes content changes straightforward for the team, but a bad release can affect both sides. The release process backs up the database, checks the new version and rolls back if the check fails.
+
+The [Techcyme case study](/projects/techcyme/) shows the public form and the CRM inbox. The private screens use sample records, so you can follow the workflow without seeing client information.

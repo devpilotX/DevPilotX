@@ -1,0 +1,20 @@
+---
+title: "Would this 8 GiB server fit on a 4 GiB plan?"
+publishedAt: "2026-11-29"
+summary: "A worked example from Snugbox shows how reclaimable cache, memory headroom and overnight jobs affect a decision to downsize a Linux server."
+newsletter: true
+---
+
+An 8 GiB plan tells me how much memory I pay for. It tells me very little about what my services need at their busiest. I built Snugbox so I could inspect that difference before changing a hosting plan.
+
+## Read the example
+
+In the sample audit, Snugbox estimates a memory need of **2.84 GiB** on an **8 GiB** server. A **4 GiB** plan clears that estimate by about **1.16 GiB**. The audit reads kernel and cgroup data so it can distinguish workload memory from cache Linux can reclaim.
+
+That difference is a reason to investigate a smaller plan. A nightly backup or a weekly batch job can use memory that a daytime sample misses. I keep the first audit read-only and use a watcher to collect the longer history separately.
+
+## What the report can establish
+
+The example shows how to compare capacity. A saving in rupees would need a real workload, a provider price and an actual change of plan. The sample report supplies none of those as a customer result.
+
+The [Snugbox case study](/projects/snugbox/) includes the original example audit and plan comparison. You can see where each number comes from and what the tool checks before it proposes a change.

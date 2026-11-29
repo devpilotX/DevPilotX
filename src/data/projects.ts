@@ -1,5 +1,13 @@
 import type { StaticImageData } from "next/image";
 import type { LucideIcon } from "lucide-react";
+import arborHome from "@/assets/projects/arbor/home.webp";
+import arborHomeSm from "@/assets/projects/arbor/home-720.webp";
+import arborTesting from "@/assets/projects/arbor/testing.webp";
+import arborTestingSm from "@/assets/projects/arbor/testing-720.webp";
+import snugboxAudit from "@/assets/projects/snugbox/audit.webp";
+import snugboxAuditSm from "@/assets/projects/snugbox/audit-720.webp";
+import snugboxPlans from "@/assets/projects/snugbox/plans.webp";
+import snugboxPlansSm from "@/assets/projects/snugbox/plans-720.webp";
 import {
   Blocks,
   Bot,
@@ -15,7 +23,7 @@ import {
 } from "lucide-react";
 
 import techcymeHome from "@/assets/projects/techcyme/home-light.webp";
-import techcymeHomeSm from "@/assets/projects/techcyme/home-light-720.webp";
+import { withBase } from "@/lib/utils";
 import techcymeHomeMd from "@/assets/projects/techcyme/home-light-1080.webp";
 import techcymeService from "@/assets/projects/techcyme/service-campaigns.webp";
 import techcymeServiceSm from "@/assets/projects/techcyme/service-campaigns-720.webp";
@@ -114,17 +122,26 @@ export interface FeaturedProject {
   metaTitle: string;
   /** Meta description, about 150 characters. */
   metaDescription: string;
-  status: "Live" | "Prototype" | "Paper trading";
+  status: "Live" | "Pre-release" | "Prototype" | "Paper trading";
   dates: string;
   /** ISO dates: when the work started and when this write-up last changed. */
   startDate: string;
   updatedAt: string;
   liveUrl?: string;
+  repository?: string;
+  mark: string;
+  outcome: string;
+  tradeoff: string;
   role: string;
   audience: string;
   /** Shown above the screenshots when the project needs a plain warning. */
   notice?: string;
   overview: string[];
+  evidence?: {
+    title: string;
+    note: string;
+    figures: { label: string; value: string }[];
+  };
   features: Feature[];
   build: string[];
   stack: string[];
@@ -136,7 +153,8 @@ export interface FeaturedProject {
 
 const techcymeCover: Screenshot = {
   src: techcymeHome,
-  small: techcymeHomeSm,
+  // The static importer does not read AVIF dimensions. The encoded cover is 720 × 450.
+  small: { src: withBase("/project-media/techcyme-home-720.avif"), width: 720, height: 450 },
   medium: techcymeHomeMd,
   device: "desktop",
   alt: "Techcyme home page with the headline 'Ad campaigns that turn clicks into customers' next to a photo of a team at work",
@@ -151,6 +169,33 @@ const paisaCover: Screenshot = {
   alt: "PaisaReality home page with the headline 'Today's gold, silver and fuel prices for your city' and a price card for 24K gold in Delhi",
   caption: "The home page: pick a city and see today's gold, silver or fuel price.",
 };
+
+const paisaToolScreenshots = {
+  sip: {
+    src: paisaSip,
+    small: paisaSipSm,
+    medium: paisaSipMd,
+    device: "desktop",
+    alt: "PaisaReality SIP calculator with sliders and a chart of growth by year",
+    caption: "The SIP calculator shows what you put in, what you gain and how it grows each year.",
+  },
+  schemes: {
+    src: paisaSchemes,
+    small: paisaSchemesSm,
+    medium: paisaSchemesMd,
+    device: "desktop",
+    alt: "PaisaReality government scheme finder with 375 schemes checked and a six-step form",
+    caption: "The scheme finder: six short questions and no account needed.",
+  },
+  score: {
+    src: paisaScore,
+    small: paisaScoreSm,
+    medium: paisaScoreMd,
+    device: "desktop",
+    alt: "PaisaReality Money Health Score gauge showing 684 out of 900 with three tips to improve it",
+    caption: "The Money Health Score, with the steps that would raise it most.",
+  },
+} satisfies Record<string, Screenshot>;
 
 const maanakCover: Screenshot = {
   src: maanakHome,
@@ -170,9 +215,28 @@ const quantCover: Screenshot = {
   caption: "Performance view: the account value over time and the figures behind it (demo data).",
 };
 
+const arborCover: Screenshot = {
+  src: arborHome,
+  small: arborHomeSm,
+  device: "desktop",
+  alt: "Arbor’s public accessibility audit website with a yellow call-to-action",
+  caption: "Arbor’s public site explains the accessibility audits and how to request one.",
+};
+
+const snugboxCover: Screenshot = {
+  src: snugboxAudit,
+  small: snugboxAuditSm,
+  device: "desktop",
+  alt: "Snugbox terminal audit showing measured memory, headroom and recommended fixes on an example Linux server",
+  caption: "Example audit from the project documentation. The report separates memory the workloads need from reclaimable cache.",
+};
+
 export const featuredProjects: FeaturedProject[] = [
   {
     slug: "techcyme",
+    outcome: "9 ready-made workflows",
+    tradeoff: "Keeping the studio’s website and CRM in one application lets the team edit the site from its workspace. It also couples their releases, so deployment includes a database backup, a health check and rollback.",
+    mark: "/project-marks/techcyme.svg",
     title: "Techcyme",
     tagline: "Website and CRM for a digital marketing studio",
     summary:
@@ -183,7 +247,7 @@ export const featuredProjects: FeaturedProject[] = [
     status: "Live",
     dates: "Since Oct 2026",
     startDate: "2026-10",
-    updatedAt: "2026-10-29",
+    updatedAt: "2026-11-29",
     liveUrl: "https://techcyme.com",
     role: "Design, development, hosting and releases",
     audience:
@@ -286,6 +350,9 @@ export const featuredProjects: FeaturedProject[] = [
   },
   {
     slug: "paisareality",
+    outcome: "Daily prices for 50+ cities",
+    tradeoff: "Preparing city pages ahead of time keeps them quick to open. Prices can change between updates, so each page shows its source and date, and the update job flags stale data.",
+    mark: "/project-marks/paisareality.svg",
     title: "PaisaReality",
     tagline: "Free money tools and daily prices for India",
     summary:
@@ -296,7 +363,7 @@ export const featuredProjects: FeaturedProject[] = [
     status: "Live",
     dates: "Since Jan 2025",
     startDate: "2025-01",
-    updatedAt: "2026-10-29",
+    updatedAt: "2026-11-29",
     liveUrl: "https://paisareality.com",
     role: "Design, development, data and hosting",
     audience: "People in India who want clear, free money information. Most tools work without an account.",
@@ -348,30 +415,9 @@ export const featuredProjects: FeaturedProject[] = [
         alt: "PaisaReality gold rate page showing 24K and 22K prices and a 30-day price chart",
         caption: "The gold rate page shows the India average and a 30-day trend.",
       },
-      {
-        src: paisaSchemes,
-        small: paisaSchemesSm,
-        medium: paisaSchemesMd,
-        device: "desktop",
-        alt: "PaisaReality government scheme finder with 375 schemes checked and a six-step form",
-        caption: "The scheme finder: six short questions and no account needed.",
-      },
-      {
-        src: paisaScore,
-        small: paisaScoreSm,
-        medium: paisaScoreMd,
-        device: "desktop",
-        alt: "PaisaReality Money Health Score gauge showing 684 out of 900 with three tips to improve it",
-        caption: "The Money Health Score, with the steps that would raise it most.",
-      },
-      {
-        src: paisaSip,
-        small: paisaSipSm,
-        medium: paisaSipMd,
-        device: "desktop",
-        alt: "PaisaReality SIP calculator with sliders and a chart of growth by year",
-        caption: "The SIP calculator shows what you put in, what you gain and how it grows each year.",
-      },
+      paisaToolScreenshots.schemes,
+      paisaToolScreenshots.score,
+      paisaToolScreenshots.sip,
       {
         src: paisaMobile,
         small: paisaMobileSm,
@@ -390,6 +436,10 @@ export const featuredProjects: FeaturedProject[] = [
   },
   {
     slug: "maanak",
+    outcome: "English and Hindi label review",
+    tradeoff: "OCR speeds up transcription, but glare or a missing panel can obscure a label. An officer reviews the reading against the original photo before any rule is applied.",
+    mark: "/project-marks/maanak.svg",
+    repository: "https://github.com/devpilotX/maanak",
     title: "Maanak",
     tagline: "Checking package labels, with the evidence kept",
     summary:
@@ -400,7 +450,7 @@ export const featuredProjects: FeaturedProject[] = [
     status: "Prototype",
     dates: "Since Sep 2026",
     startDate: "2026-09",
-    updatedAt: "2026-10-29",
+    updatedAt: "2026-11-29",
     role: "Design and development",
     audience:
       "Legal Metrology inspection officers, and shoppers who want to report a wrongly labelled product.",
@@ -474,6 +524,9 @@ export const featuredProjects: FeaturedProject[] = [
   },
   {
     slug: "quantsys",
+    mark: "/project-marks/quantsys.svg",
+    outcome: "10 years backtested",
+    tradeoff: "Using one engine for backtests and paper trades keeps the rules comparable. After costs, the historical tests found no edge over holding the index, so the system stays in paper trading.",
     title: "quantsys",
     tagline: "A rules-based trading system for Indian stocks",
     summary:
@@ -484,7 +537,7 @@ export const featuredProjects: FeaturedProject[] = [
     status: "Paper trading",
     dates: "Since Jun 2026",
     startDate: "2026-06",
-    updatedAt: "2026-10-29",
+    updatedAt: "2026-11-29",
     role: "Research, design and development",
     audience: "A personal research project in rules-based trading. It is not a product and not investment advice.",
     notice: "Not investment advice. Every screen here shows demo data, not real trades.",
@@ -562,6 +615,112 @@ export const featuredProjects: FeaturedProject[] = [
       },
     ],
   },
+  {
+    slug: "snugbox",
+    outcome: "Read-only memory audit",
+    tradeoff: "A quick audit can miss an overnight peak. The first check leaves the server alone, and a separate watcher collects the history needed to judge a smaller plan.",
+    mark: "/project-marks/snugbox.svg",
+    title: "Snugbox",
+    tagline: "Linux server memory and plan right-sizing",
+    summary: "A Go tool that shows how much memory a Linux server actually needs, previews changes you can undo, and compares smaller hosting plans that still fit.",
+    metaTitle: "Snugbox | Linux Memory and VPS Right-Sizing",
+    metaDescription: "Explore Snugbox, a Go tool for auditing Linux server memory, previewing reversible fixes, and comparing VPS plans with enough room for your workloads.",
+    status: "Pre-release",
+    dates: "2026",
+    startDate: "2026-10-31",
+    updatedAt: "2026-11-29",
+    role: "Product design and development",
+    audience: "Developers and operators running Linux servers",
+    notice: "The first public release is pending. The audit and plan figures here use example data.",
+    overview: [
+      "Choosing a VPS size usually means guessing how much of the reported memory is really in use. Snugbox reads Linux memory and pressure data to show what containers, services and processes need and what the kernel can reclaim.",
+      "The command-line report is read-only. A separate watcher keeps a longer history so overnight jobs and weekly peaks can inform a sizing decision.",
+    ],
+    evidence: {
+      title: "An example sizing decision",
+      note: "These figures are from the example audit in Snugbox’s documentation. A short sample should be checked against longer workload history before changing plans.",
+      figures: [
+        { label: "Memory provisioned", value: "8 GiB" },
+        { label: "Estimated memory need", value: "2.84 GiB" },
+        { label: "Smaller plan that fits", value: "4 GiB" },
+      ],
+    },
+    features: [
+      { title: "Audit memory by workload", text: "See which containers and services use memory and where pressure is building." },
+      { title: "Preview and undo changes", text: "Review proposed changes before applying them. The tool saves prior settings so changes can be rolled back." },
+      { title: "Compare plans that fit", text: "Compare candidate VPS plans by usable capacity and price using the project’s plan catalogue." },
+    ],
+    build: [
+      "The Go CLI reads Linux kernel and cgroup metrics. It can generate JSON and Markdown reports for use in other workflows.",
+      "The watcher records usage over time. Fixes save the prior configuration and check the workload after applying a change.",
+    ],
+    stack: ["Go", "Linux", "cgroups", "systemd", "Docker"],
+    screenshotNote: "These terminal reports come from the Snugbox documentation and use sample workloads and prices.",
+    cover: snugboxCover,
+    gallery: [
+      snugboxCover,
+      {
+        src: snugboxPlans,
+        small: snugboxPlansSm,
+        device: "desktop",
+        alt: "Example Snugbox plan report comparing VPS plans by capacity and cost",
+        caption: "The plan report shows which options fit the measured workload and how they compare with the current plan.",
+      },
+    ],
+  },
+  {
+    slug: "arbor",
+    outcome: "3 browser engines in CI",
+    tradeoff: "Static pages keep the audit guides lightweight. Enquiries still need a server, so the contact API handles submissions separately from the public pages.",
+    mark: "/project-marks/arbor.svg",
+    title: "Arbor",
+    tagline: "Accessibility audits and lead workflows",
+    summary: "The site behind Open Every Flow helps businesses request manual accessibility audits. A private CRM tracks enquiries and manages site content.",
+    metaTitle: "Arbor | Web Accessibility Audit Platform",
+    metaDescription: "See how Arbor powers Open Every Flow, a web accessibility audit site with WCAG 2.2 AA testing workflows, a contact API, and a private CRM.",
+    status: "Live",
+    dates: "2026",
+    startDate: "2026-10-16",
+    updatedAt: "2026-11-29",
+    liveUrl: "https://openeveryflow.tech/",
+    role: "Website, contact workflows and CRM development",
+    audience: "Teams improving the accessibility of websites and web apps",
+    overview: [
+      "Arbor is the project behind Open Every Flow. Its public site explains manual accessibility audits against WCAG 2.2 AA, including how issues are recorded, fixed and retested.",
+      "Visitors can request a check from the website. The private CRM organizes enquiries and supports publishing changes to the public site.",
+    ],
+    evidence: {
+      title: "Accessibility testing coverage",
+      note: "Automated checks complement manual keyboard and assistive-technology testing.",
+      figures: [
+        { label: "Audit target", value: "WCAG 2.2 AA" },
+        { label: "Browser engines in CI", value: "3" },
+        { label: "QA viewport range", value: "320–1440 px" },
+      ],
+    },
+    features: [
+      { title: "Explain the audit process", text: "Show what manual keyboard and assistive-technology testing covers and how teams can act on findings." },
+      { title: "Route enquiries to a CRM", text: "Collect audit requests on the public site and keep follow-up and publishing in a private workspace." },
+      { title: "Check accessibility in CI", text: "Run automated accessibility, keyboard and browser checks as part of the build." },
+    ],
+    build: [
+      "Astro exports the public pages as static HTML, served through Cloudflare. The contact API and React CRM handle the workflows behind the site.",
+      "Accessibility testing uses axe-core, Playwright and Lighthouse alongside the project’s manual testing process.",
+    ],
+    stack: ["Astro", "React", "TypeScript", "Cloudflare", "SQLite", "Playwright"],
+    screenshotNote: "The cover is from the live site. The testing page capture is from the project documentation. Tokyo stairway photo by Hajime Nagahata, CC BY 2.0, as credited by Arbor.",
+    cover: arborCover,
+    gallery: [
+      arborCover,
+      {
+        src: arborTesting,
+        small: arborTestingSm,
+        device: "desktop",
+        alt: "Arbor’s testing page describing its accessibility audit approach",
+        caption: "The testing page explains the audit process and the kinds of barriers it looks for.",
+      },
+    ],
+  },
 ];
 
 export interface OtherProject {
@@ -569,6 +728,8 @@ export interface OtherProject {
   dates: string;
   description: string;
   stack: string;
+  shortDescription: string;
+  repository?: string;
   icon: LucideIcon;
 }
 
@@ -576,14 +737,17 @@ export interface OtherProject {
 export const otherProjects: OtherProject[] = [
   {
     title: "Agent Skills",
+    repository: "https://github.com/devpilotX/ai-skill-ai",
+    shortDescription: "Reusable skills for AI assistants",
     dates: "Sep 2026",
     stack: "Markdown, Python",
     icon: Blocks,
     description:
-      "A library of 58 instruction sets that teach AI coding assistants to do specific jobs well, such as reviewing code or writing documents. Some come with small Python tools, like a checker that spots machine-written text.",
+      "A library of 66 instruction sets that teach AI coding assistants to do specific jobs well, such as reviewing code or writing documents. Some come with small Python tools, like a checker that spots machine-written text.",
   },
   {
     title: "Auspice",
+    shortDescription: "Building approval estimates",
     dates: "Aug 2026",
     stack: "Python, FastAPI, PostGIS, NumPyro, XGBoost, Next.js",
     icon: MapPin,
@@ -592,6 +756,7 @@ export const otherProjects: OtherProject[] = [
   },
   {
     title: "Veydria",
+    shortDescription: "AI governance and audit records",
     dates: "Jul 2026",
     stack: "Next.js, TypeScript, PostgreSQL, Drizzle, FastAPI, Clerk, Stripe",
     icon: ShieldCheck,
@@ -600,6 +765,7 @@ export const otherProjects: OtherProject[] = [
   },
   {
     title: "FerroDB",
+    shortDescription: "A SQL database written in Rust",
     dates: "Jul 2026",
     stack: "Rust",
     icon: Database,
@@ -608,6 +774,7 @@ export const otherProjects: OtherProject[] = [
   },
   {
     title: "Notion Agent",
+    shortDescription: "A self-hosted AI workspace",
     dates: "Jul 2026",
     stack: "Next.js, NestJS, Vercel AI SDK, PostgreSQL, MCP",
     icon: Bot,
@@ -616,6 +783,7 @@ export const otherProjects: OtherProject[] = [
   },
   {
     title: "Vouch Backend",
+    shortDescription: "Phone-to-phone identity checks",
     dates: "Jul 2026",
     stack: "Go, PostgreSQL, Firebase",
     icon: Fingerprint,
@@ -624,6 +792,7 @@ export const otherProjects: OtherProject[] = [
   },
   {
     title: "TenderEdge",
+    shortDescription: "Bid scoring and tender tracking",
     dates: "Jun 2026",
     stack: "Node.js, TypeScript, PostgreSQL, Redis, WebSockets",
     icon: Briefcase,
@@ -632,6 +801,7 @@ export const otherProjects: OtherProject[] = [
   },
   {
     title: "ProofSmith",
+    shortDescription: "Computer-checked proofs in Lean",
     dates: "Jun 2026",
     stack: "Lean 4, mathlib, Solidity, Foundry",
     icon: Sigma,
@@ -640,6 +810,7 @@ export const otherProjects: OtherProject[] = [
   },
   {
     title: "Bank Legacy",
+    shortDescription: "COBOL to Java migration tools",
     dates: "Jun 2026",
     stack: "Java 21, Spring Boot, PostgreSQL, React",
     icon: Landmark,
@@ -648,6 +819,7 @@ export const otherProjects: OtherProject[] = [
   },
   {
     title: "Minecraft Server Panel",
+    shortDescription: "Browser-based server management",
     dates: "Mar 2026",
     stack: "Next.js, TypeScript, xterm.js, Monaco",
     icon: Gamepad2,
@@ -656,6 +828,7 @@ export const otherProjects: OtherProject[] = [
   },
   {
     title: "value.codes",
+    shortDescription: "Developer tools and code runners",
     dates: "Feb 2026",
     stack: "Node.js, Express, EJS, MySQL",
     icon: Code,

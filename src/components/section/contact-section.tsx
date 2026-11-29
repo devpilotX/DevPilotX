@@ -10,29 +10,21 @@ export default function ContactSection() {
   const { LinkedIn, X, GitHub } = DATA.contact.social;
 
   return (
-    <div className="relative rounded-xl border p-8 sm:p-10">
+    <div className="relative rounded-xl border p-5 sm:p-7">
       <div className="absolute inset-0 h-1/2 overflow-hidden rounded-xl" aria-hidden="true">
-        <FlickeringGrid
-          className="h-full w-full"
-          squareSize={2}
-          gridGap={2}
-          style={{
-            maskImage: "linear-gradient(to bottom, black, transparent)",
-            WebkitMaskImage: "linear-gradient(to bottom, black, transparent)",
-          }}
-        />
+        <FlickeringGrid />
       </div>
-      <div className="relative flex flex-col items-center gap-5 text-center">
-        <h2 id="contact-heading" className="text-3xl font-bold tracking-tighter sm:text-5xl">
+      <div className="relative flex flex-col items-center gap-3 text-center">
+        <h2 id="contact-heading" className="text-3xl font-bold tracking-tighter sm:text-4xl">
           Get in touch
         </h2>
         <p className="mx-auto max-w-lg text-balance text-muted-foreground">
-          Have a project in mind, a job opening, or something you are building and want to talk
-          about? Email is the best way to reach me.
+          Need a website, workflow automation or dashboard? Email me what you want to achieve,
+          what you use today and when you’d like to start.
         </p>
         <EmailOff>
           <a
-            href={`mailto:${DATA.contact.email}`}
+            href={`mailto:${DATA.contact.email}?subject=Project%20enquiry&body=Hi%20Dipanshu%2C%0A%0AWhat%20I%20need%3A%0A%0AWhat%20we%20use%20today%3A%0A%0ATiming%3A%0A`}
             className="inline-flex h-11 max-w-full items-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground shadow transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           >
             <Mail className="size-4 flex-none" aria-hidden="true" />
@@ -50,7 +42,7 @@ export default function ContactSection() {
           </a>
           , or follow my work on{" "}
           <a href={GitHub.url} target="_blank" rel="me noopener noreferrer" className={linkClass}>
-            GitHub
+            {GitHub.label}
           </a>
           .
         </p>

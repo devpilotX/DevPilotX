@@ -11,9 +11,11 @@ const OUT_DIR = path.resolve("out");
 const SITE = (process.env.PAGES_BASE_URL || "https://devpilotx.me").replace(/^http:\/\//, "https://").replace(/\/$/, "");
 const BASE_PATH = (process.env.PAGES_BASE_PATH ?? "").replace(/\/$/, "");
 
-// The GitHub profile and the Sponsors page are fine to link. A link into a
-// repository is not: project source code is never linked from the site.
-const ALLOWED_GITHUB = new Set(["https://github.com/devpilotX", "https://github.com/sponsors/devpilotX"]);
+// Link only to profiles and repositories explicitly published by the owner.
+const ALLOWED_GITHUB = new Set([
+  "https://github.com/devpilotX", "https://github.com/sponsors/devpilotX",
+  "https://github.com/devpilotX/maanak", "https://github.com/devpilotX/ai-skill-ai",
+]);
 const NOT_INDEXED = new Set(["/404/", "/_not-found/"]);
 
 const problems = [];
@@ -196,7 +198,7 @@ async function checkPage(file, html) {
       continue;
     }
     if (/^https:\/\/github\.com\/devpilotX\/./i.test(href) && !ALLOWED_GITHUB.has(href)) {
-      report(page, `links to source code: ${href}`);
+      report(page, `unlisted repository link: ${href}`);
     }
     if (href.startsWith("/") && !href.startsWith("//")) {
       const pathOnly = href.split(/[?#]/)[0];
@@ -210,7 +212,7 @@ async function checkPage(file, html) {
     }
   }
 
-  return page;
+  return { title: titles[0], description };
 }
 
 async function checkSitemap(indexable) {
@@ -247,11 +249,27 @@ async function main() {
   }
 
   const indexable = new Set();
+  const titles = new Map();
+  const descriptions = new Map();
   for (const file of files) {
     const page = toUrlPath(file);
     if (NOT_INDEXED.has(page)) continue;
-    await checkPage(file, await readFile(file, "utf8"));
+    const { title, description } = await checkPage(file, await readFile(file, "utf8"));
+    for (const [label, value, found] of [
+      ["title", title, titles],
+      ["meta description", description, descriptions],
+    ]) {
+      if (!value) continue;
+      const first = found.get(value);
+      if (first) report(page, `duplicate ${label} also used by ${first}`);
+      else found.set(value, page);
+    }
     indexable.add(`${SITE}${page}`);
+  }
+
+  const robots = await readFile(path.join(OUT_DIR, "robots.txt"), "utf8").catch(() => "");
+  if (!robots.split(/\r?\n/).includes(`Sitemap: ${SITE}/sitemap.xml`)) {
+    problems.push("robots.txt does not point to the canonical sitemap");
   }
 
   const notFound = await readFile(path.join(OUT_DIR, "404.html"), "utf8").catch(() => null);

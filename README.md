@@ -2,7 +2,7 @@
 
 <a href="https://devpilotx.me/"><img src="public/mascot.svg" width="110" height="110" alt="DevPilotX mascot"></a>
 
-# Hi, I'm Dipanshu
+# Dipanshu Kumar · @Dipanshu03J
 
 **I take a problem and build the software that solves it.**
 
@@ -10,7 +10,7 @@
 <a href="mailto:connect@devpilotx.me"><img src="https://img.shields.io/badge/Email-connect%40devpilotx.me-2563EB?style=for-the-badge" alt="Email: connect@devpilotx.me"></a>
 <a href="https://buymeacoffee.com/devpilotx"><img src="https://img.shields.io/badge/Buy%20me%20a%20coffee-devpilotx-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black" alt="Buy me a coffee"></a>
 
-[LinkedIn](https://www.linkedin.com/in/dipanshu03j) &nbsp;·&nbsp; [X](https://x.com/devpilotx) &nbsp;·&nbsp; [Instagram](https://www.instagram.com/devpilotx) &nbsp;·&nbsp; [YouTube](https://www.youtube.com/@devpilotx)
+[LinkedIn](https://www.linkedin.com/in/dipanshu03j) &nbsp;·&nbsp; [X](https://x.com/dipanshu03j) &nbsp;·&nbsp; [Instagram](https://www.instagram.com/dipanshu03j/) &nbsp;·&nbsp; [YouTube](https://www.youtube.com/@Dipanshu03J)
 
 </div>
 
@@ -33,7 +33,7 @@ I work under the name DevPilotX. My hands-on tools are Python, shell scripts, Li
 
 </div>
 
-All 15 projects are on [devpilotx.me/projects](https://devpilotx.me/projects/).
+The full project directory is on [devpilotx.me/projects](https://devpilotx.me/projects/).
 
 <h2 align="center">Tools I use</h2>
 
@@ -74,6 +74,10 @@ summary: "One or two sentences, 70 to 165 characters."
 ```
 
 Write the post below that, then commit the file and push to `main`.
+
+**Newsletter.** Add `newsletter: true` to an MDX post to include it on `/newsletter/` and in `/newsletter/feed.xml`. The original `/blog/<slug>/` URL is the issue permalink. Set `NEWSLETTER_SIGNUP_URL` to the provider’s public HTTPS signup page at build time to enable email signup links on the homepage and archive. Without it, readers can subscribe by RSS.
+
+**Portfolio content.** Edit `src/data/projects.ts` for project marks, results, release status and case studies. The dated revenue snapshot is in `src/data/build-log.ts`. Social profiles and contact details are in `src/data/resume.tsx`. The homepage profile uses `src/assets/portrait-256.webp` in `src/components/profile.tsx`, with a public copy for identity metadata at `public/portrait.png`.
 
 Keep `public/google3419091e9a1248e3.html` and `public/_redirects`: they keep Google Search Console verified.
 

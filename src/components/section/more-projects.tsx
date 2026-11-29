@@ -1,27 +1,29 @@
-import { Timeline, TimelineConnectItem, TimelineItem } from "@/components/timeline";
+import { ChevronDown } from "lucide-react";
 import { otherProjects } from "@/data/projects";
 
-/** The smaller projects, as a dated list. There are no links to code on purpose. */
 export default function MoreProjects() {
   return (
-    <Timeline>
+    <ul className="grid items-start gap-2 sm:grid-cols-2">
       {otherProjects.map((project) => (
-        <TimelineItem key={project.title} className="flex w-full items-start justify-between gap-6 sm:gap-10">
-          <TimelineConnectItem className="flex items-start justify-center">
-            <div className="z-10 flex size-10 flex-none shrink-0 items-center justify-center overflow-hidden rounded-full border bg-card shadow ring-2 ring-border">
-              <project.icon className="size-4 text-foreground" aria-hidden="true" />
+        <li key={project.title}>
+          <details className="group rounded-xl border bg-card">
+            <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-xl px-3 py-2 text-sm hover:bg-muted/65 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring [&::-webkit-details-marker]:hidden">
+              <project.icon className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+              <span className="min-w-0 flex-1">
+                <span className="block font-medium">{project.title}</span>
+                <span className="block text-xs text-muted-foreground">{project.shortDescription}</span>
+              </span>
+              <span className="shrink-0 text-xs text-muted-foreground">{project.repository ? "Open source" : project.dates}</span>
+              <ChevronDown className="size-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180 motion-reduce:transition-none" aria-hidden="true" />
+            </summary>
+            <div className="space-y-1.5 border-t px-3 py-3 text-sm text-muted-foreground">
+              <p>{project.description}</p>
+              {project.repository && <a href={project.repository} className="inline-flex min-h-7 items-center font-medium text-foreground underline underline-offset-4">View {project.title} on GitHub</a>}
+              <p className="text-xs"><span className="font-medium text-foreground">Tech stack</span> · {project.stack}</p>
             </div>
-          </TimelineConnectItem>
-          <div className="flex min-w-0 flex-1 flex-col justify-start gap-2">
-            <p className="text-xs text-muted-foreground">{project.dates}</p>
-            <h3 className="font-semibold leading-none">{project.title}</h3>
-            <p className="text-sm leading-relaxed text-muted-foreground wrap-break-word">{project.description}</p>
-            <p className="text-xs text-muted-foreground">
-              <span className="font-medium text-foreground/80">Built with:</span> {project.stack}
-            </p>
-          </div>
-        </TimelineItem>
+          </details>
+        </li>
       ))}
-    </Timeline>
+    </ul>
   );
 }

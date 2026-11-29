@@ -46,7 +46,7 @@ export default function Navbar() {
       <ul className="pointer-events-auto flex items-center gap-0.5 rounded-full border bg-card/90 p-1.5 shadow-[0_0_10px_3px] shadow-primary/5 backdrop-blur-xl sm:gap-2 sm:p-2">
         {DATA.navbar.map((item) => (
           <DockItem key={item.href} label={item.label}>
-            <Link href={item.href} aria-label={item.label} className={buttonClass}>
+            <Link prefetch={false} href={item.href} aria-label={item.label} className={buttonClass}>
               <item.icon className="size-5" aria-hidden="true" />
             </Link>
           </DockItem>
@@ -58,7 +58,7 @@ export default function Navbar() {
           const anchor = (
             <a
               href={link.url}
-              aria-label={external ? `${link.name} (opens in a new tab)` : `Email ${DATA.contact.email}`}
+              aria-label={external ? `${link.label} (opens in a new tab)` : `Email ${DATA.contact.email}`}
               className={buttonClass}
               {...(external ? { target: "_blank", rel: "me noopener noreferrer" } : {})}
             >
@@ -66,7 +66,7 @@ export default function Navbar() {
             </a>
           );
           return (
-            <DockItem key={link.name} label={link.name}>
+            <DockItem key={link.name} label={link.kind === "code" ? link.label : link.name}>
               {external ? anchor : <EmailOff>{anchor}</EmailOff>}
             </DockItem>
           );

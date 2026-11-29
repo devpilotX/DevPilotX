@@ -5,6 +5,134 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+.flickering-grid {
+  height: 100%;
+  color: var(--foreground);
+  opacity: .18;
+  background-image: radial-gradient(circle at 1px 1px, currentColor 1px, transparent 1.15px);
+  background-size: 4px 4px;
+  mask-image: linear-gradient(to bottom, black, transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .flickering-grid { animation: grid-glow 4s ease-in-out 1 alternate; }
+  @keyframes grid-glow { 50% { opacity: .11; } }
+}
+
+.home-layout {
+  display: grid;
+  gap: 1.75rem;
+}
+
+.mw-dial {
+  display: inline-block;
+  position: relative;
+  flex: none;
+  width: clamp(1.45rem, 3vw, 2.15rem);
+  aspect-ratio: 1;
+  border: 1px solid var(--foreground);
+  border-radius: 50%;
+  background: var(--card);
+}
+.mw-dial::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from -1deg, currentColor 0 2deg, transparent 2deg 30deg);
+  mask: radial-gradient(circle closest-side, transparent 80%, black 82%);
+}
+.mw-dial::after {
+  content: "";
+  position: absolute;
+  inset: calc(50% - 1.5px);
+  background: currentColor;
+  border-radius: 50%;
+}
+.mw-dial i {
+  position: absolute;
+  bottom: 50%;
+  left: calc(50% - 1px);
+  width: 2px;
+  height: 23%;
+  background: currentColor;
+  border-radius: 2px;
+  transform-origin: bottom center;
+}
+.mw-dial i + i { height: 36%; width: 1px; left: calc(50% - .5px); }
+.site-container:has(.mw-page) { max-width: 63rem; }
+.mw-planner {
+  --mw-mid: color-mix(in srgb, var(--foreground) 48%, var(--card));
+  --mw-track: color-mix(in srgb, var(--foreground) 9%, var(--card));
+}
+.mw-panel { @apply min-w-0 rounded-xl border bg-card p-4 sm:p-5; }
+.mw-member {
+  display: grid;
+  align-items: center;
+  gap: .3rem;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 4.6rem) auto minmax(0, 4.6rem) 1.75rem;
+}
+.mw-member select { padding-inline: .25rem; }
+.mw-ring {
+  flex: none;
+  width: 3.75rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  mask: radial-gradient(circle closest-side, transparent 62%, black 64%);
+}
+.mw-track-row { display: grid; align-items: center; grid-template-columns: 5rem minmax(0, 1fr); gap: .5rem; }
+.mw-track {
+  height: 1.15rem;
+  border-radius: 3px;
+  position: relative;
+  overflow: hidden;
+}
+.mw-track::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(to right, transparent 0 calc(100% / 24 - 1px), var(--card) calc(100% / 24 - 1px) calc(100% / 24));
+  opacity: .65;
+}
+.mw-track i { position: absolute; top: 0; bottom: 0; z-index: 1; border: 1px solid #a45f34; background: rgb(193 122 73 / 24%); }
+@media (max-width: 380px) {
+  .mw-member { gap: .15rem; grid-template-columns: minmax(0,1fr) 3.45rem auto 3.45rem 1.5rem; }
+  .mw-member select { padding-inline: .12rem; font-size: .75rem; }
+}
+@media (min-width: 56rem) {
+  .mw-planner { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .mw-panel:last-child { grid-column: 1 / -1; }
+}
+
+.profile-panel {
+  min-width: 0;
+  align-self: start;
+}
+
+@media (min-width: 60rem) {
+  .site-container:has(.home-layout) { max-width: 72rem; }
+  .home-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(15rem, 18rem);
+    column-gap: clamp(2rem, 5vw, 4.5rem);
+  }
+  .home-content { grid-column: 1; grid-row: 1; }
+  .profile-panel {
+    grid-column: 2;
+    grid-row: 1;
+    border-inline-start: 1px solid var(--border);
+    padding-inline-start: 1.5rem;
+  }
+}
+
+@media (min-width: 60rem) and (min-height: 40rem) {
+  .profile-panel { position: sticky; top: 2rem; }
+}
+
+:where(a, button, input, summary):focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 3px;
+}
+
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -62,7 +190,7 @@
   --destructive: oklch(0.577 0.245 27.325);
   --border: oklch(0.922 0 0);
   --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  --ring: oklch(0.49 0 0);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -96,7 +224,7 @@
   --destructive: oklch(0.704 0.191 22.216);
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
+  --ring: oklch(0.74 0 0);
   --chart-1: oklch(0.488 0.243 264.376);
   --chart-2: oklch(0.696 0.17 162.48);
   --chart-3: oklch(0.769 0.188 70.08);

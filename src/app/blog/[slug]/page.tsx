@@ -82,7 +82,7 @@ export default async function BlogPost({ params }: Props) {
   );
 
   return (
-    <article aria-labelledby="post-heading">
+    <article aria-labelledby="post-heading" className="mx-auto max-w-2xl">
       <JsonLd data={jsonLd} />
       <Breadcrumbs items={crumbs} />
       <header className="flex flex-col gap-4">
@@ -90,6 +90,7 @@ export default async function BlogPost({ params }: Props) {
           {post.title}
         </h1>
         <p className="text-sm text-muted-foreground">
+          {post.newsletter && <><Link href="/newsletter/" className="font-medium underline underline-offset-4">Build notes newsletter</Link>{" · "}</>}
           <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
           {post.updatedAt && post.updatedAt !== post.publishedAt && (
             <>
@@ -113,6 +114,8 @@ export default async function BlogPost({ params }: Props) {
       </div>
 
       <ShareLinks url={url} title={post.title} />
+
+      {post.newsletter && <Link href="/newsletter/" className="mt-6 inline-flex min-h-10 items-center text-sm font-semibold underline underline-offset-4">Browse newsletter issues and subscribe</Link>}
 
       <nav aria-label="More posts" className="mt-12 max-w-2xl pt-8">
         <div className="flex flex-col justify-between gap-4 sm:flex-row">
