@@ -7,7 +7,7 @@
 **I take a problem and build the software that solves it.**
 
 <a href="https://devpilotx.me/"><img src="https://img.shields.io/badge/Portfolio-devpilotx.me-171717?style=for-the-badge" alt="Portfolio: devpilotx.me"></a>
-<a href="mailto:connect@devpilotx.me"><img src="https://img.shields.io/badge/Email-connect%40devpilotx.me-2563EB?style=for-the-badge" alt="Email: connect@devpilotx.me"></a>
+<a href="mailto:connect.dipanshukumar@gmail.com"><img src="https://img.shields.io/badge/Email-connect.dipanshukumar%40gmail.com-2563EB?style=for-the-badge" alt="Email: connect.dipanshukumar@gmail.com"></a>
 <a href="https://buymeacoffee.com/devpilotx"><img src="https://img.shields.io/badge/Buy%20me%20a%20coffee-devpilotx-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black" alt="Buy me a coffee"></a>
 
 [LinkedIn](https://www.linkedin.com/in/dipanshu03j) &nbsp;·&nbsp; [X](https://x.com/dipanshu03j) &nbsp;·&nbsp; [Instagram](https://www.instagram.com/dipanshu03j/) &nbsp;·&nbsp; [YouTube](https://www.youtube.com/@Dipanshu03J)

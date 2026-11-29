@@ -3,7 +3,7 @@
   "version": "2.0.0",
   "private": true,
   "description": "Personal portfolio of Dipanshu Kumar, live at devpilotx.me",
-  "author": "Dipanshu Kumar <connect@devpilotx.me>",
+  "author": "Dipanshu Kumar <connect.dipanshukumar@gmail.com>",
   "license": "MIT",
   "packageManager": "pnpm@10.18.3",
   "engines": {

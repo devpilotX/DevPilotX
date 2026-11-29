@@ -18,7 +18,7 @@ import jnvLogo from "@/assets/jnv-80.webp";
 
 const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://devpilotx.me").replace(/\/$/, "");
 const PERSONAL_HANDLE = "@Dipanshu03J";
-const EMAIL = "connect@devpilotx.me";
+const EMAIL = "connect.dipanshukumar@gmail.com";
 const PORTRAIT = "/portrait.png";
 
 export interface SupportOption {
