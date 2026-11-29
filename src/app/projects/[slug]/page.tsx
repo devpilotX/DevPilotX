@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, ArrowUpRight, Info, Mail } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ChevronDown, Info, Mail } from "lucide-react";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { EmailOff } from "@/components/email-off";
 import { JsonLd } from "@/components/json-ld";
@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 // Screenshots break out of the text column on wide screens.
 const WIDE = "lg:-mx-28";
-const WIDE_SIZES = "(min-width: 1024px) 896px, calc(100vw - 48px)";
+const WIDE_SIZES = "(min-width: 1024px) 944px, (min-width: 768px) 720px, (min-width: 640px) calc(100vw - 48px), calc(100vw - 40px)";
 
 export default async function ProjectPage({ params }: Props) {
   const { slug } = await params;
@@ -101,7 +101,16 @@ export default async function ProjectPage({ params }: Props) {
             <dt className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Made for</dt>
             <dd>{project.audience}</dd>
           </div>
+          <div className="flex flex-col gap-1 sm:col-span-2">
+            <dt className="text-xs font-medium uppercase tracking-wide text-muted-foreground">What the project delivered</dt>
+            <dd>{project.outcome}</dd>
+          </div>
         </dl>
+        {project.repository && (
+          <a href={project.repository} className="mt-4 inline-flex min-h-9 items-center gap-1 text-sm font-semibold underline underline-offset-4">
+            {project.title} source on GitHub <ArrowUpRight className="size-4" aria-hidden="true" />
+          </a>
+        )}
         {project.liveUrl && liveHost && (
           <a
             href={project.liveUrl}
@@ -141,6 +150,21 @@ export default async function ProjectPage({ params }: Props) {
         ))}
       </section>
 
+      {project.evidence && (
+        <section aria-labelledby="evidence-heading" className="rounded-xl border border-border bg-card p-5 sm:p-6">
+          <h2 id="evidence-heading" className="text-2xl font-semibold tracking-tight">{project.evidence.title}</h2>
+          <dl className="mt-4 grid gap-3 sm:grid-cols-3">
+            {project.evidence.figures.map(({ label, value }) => (
+              <div key={label} className="flex flex-col-reverse gap-1 rounded-lg border border-border bg-muted/40 p-4">
+                <dt className="text-sm text-muted-foreground">{label}</dt>
+                <dd className="text-lg font-semibold tracking-tight tabular-nums">{value}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{project.evidence.note}</p>
+        </section>
+      )}
+
       <section aria-labelledby="features-heading" className="flex flex-col gap-5">
         <h2 id="features-heading" className="text-2xl font-bold tracking-tight">
           What it does
@@ -155,29 +179,6 @@ export default async function ProjectPage({ params }: Props) {
         </ul>
       </section>
 
-      {gallery.length > 0 && (
-        <section aria-labelledby="screens-heading" className="flex flex-col gap-6">
-          <div className="flex flex-col gap-2">
-            <h2 id="screens-heading" className="text-2xl font-bold tracking-tight">
-              Screenshots
-            </h2>
-            <p className="text-sm text-muted-foreground">{project.screenshotNote}</p>
-          </div>
-          <div className={`flex flex-col gap-10 ${WIDE}`}>
-            {desktopShots.map((shot) => (
-              <ScreenshotFigure key={shot.alt} shot={shot} sizes={WIDE_SIZES} />
-            ))}
-          </div>
-          {phoneShots.length > 0 && (
-            <div className="grid grid-cols-2 gap-4 sm:gap-8 sm:px-12">
-              {phoneShots.map((shot) => (
-                <ScreenshotFigure key={shot.alt} shot={shot} sizes="(min-width: 640px) 260px, 45vw" />
-              ))}
-            </div>
-          )}
-        </section>
-      )}
-
       <section aria-labelledby="build-heading" className="flex flex-col gap-4">
         <h2 id="build-heading" className="text-2xl font-bold tracking-tight">
           How it is built
@@ -187,6 +188,8 @@ export default async function ProjectPage({ params }: Props) {
             {paragraph}
           </p>
         ))}
+        <h3 className="font-semibold">An engineering trade-off</h3>
+        <p className="leading-relaxed text-muted-foreground">{project.tradeoff}</p>
         <ul className="flex flex-wrap gap-2 pt-1" aria-label="Built with">
           {project.stack.map((item) => (
             <li
@@ -198,6 +201,29 @@ export default async function ProjectPage({ params }: Props) {
           ))}
         </ul>
       </section>
+
+      {gallery.length > 0 && (
+        <section aria-labelledby="screens-heading" className="space-y-3">
+          <h2 id="screens-heading" className="text-2xl font-bold tracking-tight">Screenshots</h2>
+          <p className="text-sm text-muted-foreground">{project.screenshotNote}</p>
+          <details className="group/gallery">
+            <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 rounded-xl border bg-card px-4 text-sm font-medium hover:bg-muted/65 [&::-webkit-details-marker]:hidden">
+              View {gallery.length} more {gallery.length === 1 ? "screenshot" : "screenshots"}
+              <ChevronDown className="size-4 group-open/gallery:rotate-180" aria-hidden="true" />
+            </summary>
+            <div className="mt-5 space-y-8">
+              <div className={`flex flex-col gap-8 ${WIDE}`}>
+                {desktopShots.map(shot => <ScreenshotFigure key={shot.alt} shot={shot} sizes={WIDE_SIZES} />)}
+              </div>
+              {phoneShots.length > 0 && (
+                <div className="grid grid-cols-2 gap-4 sm:gap-8 sm:px-12">
+                  {phoneShots.map(shot => <ScreenshotFigure key={shot.alt} shot={shot} sizes="(min-width: 640px) 260px, 45vw" />)}
+                </div>
+              )}
+            </div>
+          </details>
+        </section>
+      )}
 
       <footer className="flex flex-col gap-4 rounded-xl border border-border bg-card p-6 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-col gap-1">

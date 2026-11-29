@@ -10,11 +10,17 @@ const EXPECTED_BUILD = (process.env.EXPECTED_BUILD ?? "").slice(0, 12);
 const ATTEMPTS = Number(process.env.SMOKE_ATTEMPTS ?? 10);
 const DELAY_MS = 15_000;
 
-const ASSET = /\b(?:href|src)="(\/[^"/][^"]*\.(?:css|js|png|jpg|jpeg|webp|svg|ico|woff2?|ttf))"/g;
+const ASSET = /\b(?:href|src)="(\/[^"/][^"]*\.(?:css|js|png|jpg|jpeg|avif|webp|svg|ico|woff2?|ttf))"/g;
 const PAGES = [
   "/projects/",
   "/projects/techcyme/",
+  "/projects/arbor/",
+  "/projects/snugbox/",
+  "/build-log/",
+  "/project-data.json",
   "/blog/",
+  "/newsletter/",
+  "/newsletter/feed.xml",
   "/sitemap.xml",
   "/robots.txt",
   "/rss.xml",

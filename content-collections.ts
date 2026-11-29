@@ -23,6 +23,7 @@ const posts = defineCollection({
     author: z.string().optional(),
     summary: z.string(),
     image: z.string().optional(),
+    newsletter: z.boolean().default(false),
     content: z.string(),
   }),
   transform: async (document, context) => {
@@ -38,5 +39,5 @@ const posts = defineCollection({
 });
 
 export default defineConfig({
-  collections: [posts],
+  content: [posts],
 });

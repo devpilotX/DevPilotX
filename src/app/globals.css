@@ -5,6 +5,54 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+.flickering-grid {
+  height: 100%;
+  color: var(--foreground);
+  opacity: .18;
+  background-image: radial-gradient(circle at 1px 1px, currentColor 1px, transparent 1.15px);
+  background-size: 4px 4px;
+  mask-image: linear-gradient(to bottom, black, transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .flickering-grid { animation: grid-glow 4s ease-in-out 1 alternate; }
+  @keyframes grid-glow { 50% { opacity: .11; } }
+}
+
+.home-layout {
+  display: grid;
+  gap: 1.75rem;
+}
+
+.profile-panel {
+  min-width: 0;
+  align-self: start;
+}
+
+@media (min-width: 60rem) {
+  .site-container:has(.home-layout) { max-width: 72rem; }
+  .home-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(15rem, 18rem);
+    column-gap: clamp(2rem, 5vw, 4.5rem);
+  }
+  .home-content { grid-column: 1; grid-row: 1; }
+  .profile-panel {
+    grid-column: 2;
+    grid-row: 1;
+    border-inline-start: 1px solid var(--border);
+    padding-inline-start: 1.5rem;
+  }
+}
+
+@media (min-width: 60rem) and (min-height: 40rem) {
+  .profile-panel { position: sticky; top: 2rem; }
+}
+
+:where(a, button, input, summary):focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 3px;
+}
+
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -62,7 +110,7 @@
   --destructive: oklch(0.577 0.245 27.325);
   --border: oklch(0.922 0 0);
   --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  --ring: oklch(0.49 0 0);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -96,7 +144,7 @@
   --destructive: oklch(0.704 0.191 22.216);
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
+  --ring: oklch(0.74 0 0);
   --chart-1: oklch(0.488 0.243 264.376);
   --chart-2: oklch(0.696 0.17 162.48);
   --chart-3: oklch(0.769 0.188 70.08);

@@ -9,21 +9,22 @@ import { Geist, Geist_Mono } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 
-// Google Analytics 4. It only loads in production builds, so running the
-// site locally with `pnpm dev` does not send page views.
-const GA_ID = process.env.NODE_ENV === "production" ? "G-6DC3JHJ5SE" : "";
+// Local export previews can disable analytics as well as the dev server.
+const GA_ID = process.env.NODE_ENV === "production" && process.env.DISABLE_ANALYTICS !== "1"
+  ? "G-6DC3JHJ5SE"
+  : "";
 
 const geist = Geist({
   subsets: ["latin"],
   variable: "--font-sans",
-  weight: ["400", "500", "600", "700"],
+  weight: "variable",
 });
 
 // Only code blocks and a few numbers use the mono face, so it is not
 // preloaded on every page.
 const geistMono = Geist_Mono({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: "variable",
   variable: "--font-mono",
   preload: false,
 });
@@ -45,10 +46,9 @@ export const metadata: Metadata = {
     template: `%s | ${DATA.name}`,
   },
   description: DATA.description,
-  keywords: [...DATA.keywords],
-  authors: [{ name: DATA.name, url: `${DATA.url}/` }],
-  creator: DATA.name,
-  publisher: DATA.name,
+  authors: [{ name: DATA.fullName, url: `${DATA.url}/` }],
+  creator: DATA.fullName,
+  publisher: DATA.fullName,
   category: "technology",
   formatDetection: { telephone: false, address: false, email: false },
   verification: {
@@ -93,22 +93,14 @@ export default function RootLayout({
               navigation before the content, like a header. */}
           <Navbar />
           <div className="absolute inset-x-0 top-0 z-0 h-[100px] overflow-hidden" aria-hidden="true">
-            <FlickeringGrid
-              className="h-full w-full"
-              squareSize={2}
-              gridGap={2}
-              style={{
-                maskImage: "linear-gradient(to bottom, black, transparent)",
-                WebkitMaskImage: "linear-gradient(to bottom, black, transparent)",
-              }}
-            />
+            <FlickeringGrid />
           </div>
-          <div className="relative z-10 mx-auto max-w-2xl px-6 pb-28 pt-12 sm:pt-24">
+          <div className="site-container relative z-10 mx-auto max-w-3xl px-5 pt-7 sm:px-6 sm:pt-12">
             <main id="main" tabIndex={-1} className="outline-none">
               {children}
             </main>
-            <Footer />
           </div>
+          <Footer />
         </ThemeProvider>
 
         {/* Loaded after the page is interactive, so it never blocks the first render. */}

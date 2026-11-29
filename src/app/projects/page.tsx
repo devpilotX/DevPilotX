@@ -6,9 +6,9 @@ import { DATA } from "@/data/resume";
 import { featuredProjects, otherProjects } from "@/data/projects";
 import { absoluteUrl, authorRef, breadcrumbNode, graph, pageMetadata } from "@/lib/seo";
 
-const TITLE = "Projects";
+const TITLE = "Software Projects and Case Studies";
 const DESCRIPTION =
-  "Websites, a CRM, a personal finance site for India, a trading system and more that I have built and run.";
+  "Explore Dipanshu’s software case studies, including Snugbox for Linux memory, Arbor for web accessibility, business sites, CRM tools and dashboards.";
 
 export const metadata = pageMetadata({
   title: TITLE,
@@ -20,7 +20,7 @@ export const metadata = pageMetadata({
 
 const crumbs = [
   { name: "Home", path: "/" },
-  { name: TITLE, path: "/projects/" },
+  { name: "Projects", path: "/projects/" },
 ];
 
 const jsonLd = graph(
@@ -48,24 +48,23 @@ const jsonLd = graph(
 
 export default function ProjectsPage() {
   return (
-    <div className="flex flex-col gap-14">
+    <div className="flex flex-col gap-10 sm:gap-12">
       <JsonLd data={jsonLd} />
       <section aria-labelledby="projects-heading">
         <Breadcrumbs items={crumbs} />
         <h1 id="projects-heading" className="text-3xl font-semibold tracking-tighter sm:text-4xl">
-          {TITLE}
+          Projects
         </h1>
         <p className="mt-3 text-pretty text-muted-foreground md:text-lg">
-          I built and run each of these. Every project has its own page that explains what it does,
-          who it is for and how it works.
+          Case studies, tools and experiments I’ve built. Open a project to see how it works.
         </p>
       </section>
 
-      <section aria-labelledby="featured-heading" className="flex flex-col gap-6">
+      <section aria-labelledby="featured-heading" className="flex flex-col gap-3">
         <h2 id="featured-heading" className="text-xl font-bold">
           Featured projects
         </h2>
-        <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <ul className="grid gap-2 sm:grid-cols-2">
           {featuredProjects.map((project) => (
             <li key={project.slug} className="h-full">
               <ProjectCard project={project} />
@@ -80,13 +79,10 @@ export default function ProjectsPage() {
             More projects
           </h2>
           <p className="mt-2 text-muted-foreground">
-            {otherProjects.length} smaller products, tools and experiments. Some I needed myself, some
-            were built to learn how something works inside.
+            {otherProjects.length} smaller builds. Expand any entry for details and its tech stack.
           </p>
         </div>
-        <div className="-mx-4 sm:mx-0">
-          <MoreProjects />
-        </div>
+        <MoreProjects />
       </section>
     </div>
   );

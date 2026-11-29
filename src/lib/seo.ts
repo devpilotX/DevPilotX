@@ -61,14 +61,17 @@ export function pageMetadata({
     alternates: {
       canonical: url,
       // Repeated here because a page's alternates replace the layout's.
-      types: { "application/rss+xml": [{ url: absoluteUrl("/rss.xml"), title: `${DATA.name}'s blog` }] },
+      types: { "application/rss+xml": [
+        { url: absoluteUrl("/rss.xml"), title: `${DATA.name}'s blog` },
+        { url: absoluteUrl("/newsletter/feed.xml"), title: "DevPilotX Build notes" },
+      ] },
     },
     openGraph: {
       type,
       url,
       title: fullTitle,
       description,
-      siteName: DATA.name,
+      siteName: DATA.brand,
       locale: "en_IN",
       images: [ogImage],
       ...(type === "article"
@@ -77,8 +80,8 @@ export function pageMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      site: "@devpilotx",
-      creator: "@devpilotx",
+      site: DATA.handle,
+      creator: DATA.handle,
       title: fullTitle,
       description,
       images: [ogImage],
@@ -91,9 +94,9 @@ export function personNode() {
   return {
     "@type": "Person",
     "@id": PERSON_ID,
-    name: DATA.name,
-    givenName: "Dipanshu",
-    alternateName: DATA.brand,
+    name: DATA.fullName,
+    givenName: DATA.firstName,
+    alternateName: [DATA.name, DATA.handle, DATA.brand],
     url: absoluteUrl("/"),
     image: {
       "@type": "ImageObject",
@@ -102,7 +105,7 @@ export function personNode() {
       height: 512,
       caption: DATA.name,
     },
-    jobTitle: "Software builder",
+    jobTitle: "Software developer",
     description: DATA.description,
     email: DATA.contact.email,
     address: { "@type": "PostalAddress", addressCountry: "IN" },
@@ -111,14 +114,14 @@ export function personNode() {
       name: school.school,
       url: school.href,
     })),
-    knowsAbout: DATA.skills.map((skill) => skill.name),
+    knowsAbout: ["Web development", "Workflow automation", "Business dashboards", ...DATA.skills.map((skill) => skill.name)],
     sameAs: profileUrls,
   };
 }
 
 /** A short author reference for pages that do not carry the full Person node. */
 export function authorRef() {
-  return { "@type": "Person", name: DATA.name, url: absoluteUrl("/") };
+  return { "@type": "Person", name: DATA.fullName, url: absoluteUrl("/") };
 }
 
 export function websiteNode() {
@@ -126,8 +129,8 @@ export function websiteNode() {
     "@type": "WebSite",
     "@id": WEBSITE_ID,
     url: absoluteUrl("/"),
-    name: DATA.name,
-    alternateName: [DATA.brand, "devpilotx.me"],
+    name: DATA.brand,
+    alternateName: [DATA.fullName, "devpilotx.me"],
     description: DATA.description,
     inLanguage: "en",
     publisher: { "@id": PERSON_ID },

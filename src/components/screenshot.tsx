@@ -29,9 +29,7 @@ export function ScreenshotImage({ shot, sizes, priority = false, className }: Sc
       alt={shot.alt}
       loading={priority ? "eager" : "lazy"}
       fetchPriority={priority ? "high" : "auto"}
-      // The first screenshot is decoded with the rest of the first frame, so
-      // it can paint at once instead of waiting for a later frame.
-      decoding={priority ? "sync" : "async"}
+      decoding="async"
       className={cn("h-auto w-full", className)}
     />
   );

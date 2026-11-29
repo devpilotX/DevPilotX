@@ -17,7 +17,9 @@ import mmduLogo from "@/assets/mmdu-80.webp";
 import jnvLogo from "@/assets/jnv-80.webp";
 
 const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://devpilotx.me").replace(/\/$/, "");
+const PERSONAL_HANDLE = "@Dipanshu03J";
 const EMAIL = "connect@devpilotx.me";
+const PORTRAIT = "/portrait.png";
 
 export interface SupportOption {
   name: string;
@@ -37,38 +39,23 @@ const supportOptions: SupportOption[] = [
 
 export const DATA = {
   name: "Dipanshu",
+  fullName: "Dipanshu Kumar",
   firstName: "Dipanshu",
+  handle: PERSONAL_HANDLE,
   brand: "DevPilotX",
   initials: "DK",
   url: SITE_URL,
   // Bump this date when the home page content changes. The sitemap uses it as
   // the lastmod value, so it should only move when something visible moved.
-  updatedAt: "2026-10-30",
+  updatedAt: "2026-11-29",
   location: "India",
   role: "Founder, DevPilotX",
   // Used for the meta description, so it stays under about 155 characters.
   description:
-    "I'm Dipanshu, known online as DevPilotX. I take a problem and build the software that solves it, with Python, Linux, Docker and servers I run myself.",
+    `Dipanshu Kumar (${PERSONAL_HANDLE}) builds websites, dashboards and workflow automations under DevPilotX. Explore live products and the decisions behind them.`,
   lead:
-    "I take a problem and turn it into working software. The hands-on side is Python, shell scripts, Linux, Docker and the servers I run on AWS and Oracle Cloud. The rest is making the calls and getting it shipped, whether I build it myself, lead a small team, or use AI to move fast.",
-  avatarUrl: "/mascot-avatar.png",
-  keywords: [
-    "Dipanshu",
-    "DevPilotX",
-    "devpilotx",
-    "software builder",
-    "problem solver",
-    "Python",
-    "Linux",
-    "Docker",
-    "PostgreSQL",
-    "AWS EC2",
-    "Oracle Cloud",
-    "self-hosting",
-    "web developer India",
-    "indie developer",
-    "portfolio",
-  ],
+    "I build business websites, dashboards and workflow automations. I design, code and run them from India.",
+  avatarUrl: PORTRAIT,
   skills: [
     { name: "Python", icon: Python },
     { name: "Shell scripting", icon: Terminal },
@@ -90,36 +77,48 @@ export const DATA = {
     social: {
       GitHub: {
         name: "GitHub",
+        label: "DevPilotX on GitHub",
+        kind: "code",
         url: "https://github.com/devpilotX",
         icon: Icons.github,
         dock: true,
       },
       LinkedIn: {
         name: "LinkedIn",
+        label: "Dipanshu Kumar on LinkedIn",
+        kind: "personal",
         url: "https://www.linkedin.com/in/dipanshu03j",
         icon: Icons.linkedin,
         dock: true,
       },
       X: {
         name: "X",
-        url: "https://x.com/devpilotx",
+        label: "Dipanshu Kumar on X",
+        kind: "personal",
+        url: "https://x.com/dipanshu03j",
         icon: Icons.x,
         dock: false,
       },
       Instagram: {
         name: "Instagram",
-        url: "https://www.instagram.com/devpilotx",
+        label: "Dipanshu Kumar on Instagram",
+        kind: "personal",
+        url: "https://www.instagram.com/dipanshu03j/",
         icon: Icons.instagram,
         dock: false,
       },
       YouTube: {
         name: "YouTube",
-        url: "https://www.youtube.com/@devpilotx",
+        label: "Dipanshu Kumar on YouTube",
+        kind: "personal",
+        url: "https://www.youtube.com/@Dipanshu03J",
         icon: Icons.youtube,
         dock: false,
       },
       Email: {
         name: "Email",
+        label: "Email Dipanshu Kumar",
+        kind: "contact",
         url: `mailto:${EMAIL}`,
         icon: Icons.email,
         dock: true,
@@ -132,7 +131,7 @@ export const DATA = {
       company: "DevPilotX",
       location: "Remote",
       title: "Founder",
-      logoUrl: "/mascot.svg",
+      logoUrl: PORTRAIT,
       start: "Jan 2025",
       end: "Present",
       description:
@@ -163,7 +162,9 @@ export type SocialLink = (typeof DATA.contact.social)[keyof typeof DATA.contact.
 
 export const socialLinks: SocialLink[] = Object.values(DATA.contact.social);
 
-/** Public profiles for JSON-LD sameAs and rel="me". Email is not a profile. */
+export const personalProfiles = socialLinks.filter(link => link.kind === "personal");
+
+/** The GitHub user account also identifies the author under his developer brand. */
 export const profileUrls = socialLinks
   .map((social) => social.url)
   .filter((url) => url.startsWith("https://"));

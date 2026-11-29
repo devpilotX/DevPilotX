@@ -3,6 +3,7 @@ import { cn } from "@/lib/utils";
 
 const DOT: Record<FeaturedProject["status"], string> = {
   Live: "bg-emerald-500",
+  "Pre-release": "bg-violet-500",
   Prototype: "bg-amber-500",
   "Paper trading": "bg-sky-500",
 };
